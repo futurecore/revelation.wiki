@@ -20,4 +20,16 @@
   * The LDR (DISPLACEMENT-POSTMODIFY) example on pp 105 fails to compile with the error `ldrpm.s:3: Error: unrecognised form of instruction 'ldrs r31,[r2],r1'`
   * The STR (POSTMODIFY) example on pp 121 fails to compile with the error `str_pm.s:3: Error: unrecognised form of instruction 'strs r31,[r2],r1'`
   * The STR (DISPLACEMENT-POSTMODIFY) example on pp 122 fails to compile with the error `str_dpm.s:3: Error: unrecognised form of instruction 'strs r31,[r2],#2'`
-* In the MOVTS and MOVFS operations the code the compiler produces swaps `rd` and `rn` 
+* In the MOVTS and MOVFS operations, the code the compiler produces swaps `rd` and `rn`, which is not mentioned in Appendix A.
+* The code on page 81 says:
+```
+MOV R0,%low(x87654321) ;
+MOV R0,%high(x87654321) ;
+BITR R0,R0 ; R0 gets 0x84C2A6B1
+```
+which does not compile. This should say:
+```
+MOV R0,%low(0x87654321) ;
+MOV R0,%high(0x87654321) ;
+BITR R0,R0 ; R0 gets 0x84C2A6B1
+```
