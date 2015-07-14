@@ -27,9 +27,9 @@ MOV R0,%low(x87654321) ;
 MOV R0,%high(x87654321) ;
 BITR R0,R0 ; R0 gets 0x84C2A6B1
 ```
-which does not compile. This should say:
+which does not compile, and isn't correct in any case. This should say:
 ```
 MOV R0,%low(0x87654321) ;
-MOV R0,%high(0x87654321) ;
-BITR R0,R0 ; R0 gets 0x84C2A6B1
+MOVT R0,%high(0x87654321) ;
+BITR R0,R0 ; R0 gets 0x84C2A6E1
 ```
