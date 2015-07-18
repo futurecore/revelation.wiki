@@ -33,3 +33,7 @@ MOV R0,%low(0x87654321) ;
 MOVT R0,%high(0x87654321) ;
 BITR R0,R0 ; R0 gets 0x84C2A6E1
 ```
+* In the SUB instruction on page 118, "AC = BORROW" should say "AC = ~BORROW". 
+
+## Ambiguities
+* In the SUB instruction on page 118, the carry flag (AC) is not used in the subtraction. 
