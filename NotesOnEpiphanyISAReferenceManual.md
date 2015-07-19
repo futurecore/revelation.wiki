@@ -36,5 +36,8 @@ BITR R0,R0 ; R0 gets 0x84C2A6E1
 * In the SUB instruction on page 118, "AC = BORROW" should say "AC = ~BORROW". 
 
 ## Ambiguities
-* In the SUB instruction on page 118, the carry flag (AC) is not used in the subtraction. 
+* In the SUB instruction on page 118, the carry flag (AC) is not used in the subtraction. i.e. should the operation be:
+```
+Rd = Rn - Rm - ~(AC)
+```
 * In the TRAP instruction on page 124, each system call will produce a return value and an error number, but the manual does not say whether these are saved in registers.
