@@ -37,3 +37,4 @@ BITR R0,R0 ; R0 gets 0x84C2A6E1
 
 ## Ambiguities
 * In the SUB instruction on page 118, the carry flag (AC) is not used in the subtraction. 
+* In the TRAP instruction on page 124, each system call will produce a return value and an error number, but the manual does not say whether these are saved in registers.
